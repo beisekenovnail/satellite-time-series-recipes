@@ -31,7 +31,7 @@ def _ask(method, url, **kw):
         except (requests.ConnectionError, requests.Timeout):
             pass
         time.sleep(2 ** attempt)
-    raise RuntimeError(f"No answer from {url}")
+    raise RuntimeError(f"{url.split('/')[2]} does not answer now. Try again later.")
 
 
 def _open(file, mode):
