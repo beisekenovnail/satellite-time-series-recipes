@@ -18,7 +18,7 @@ Check every rule that matches the data. Each link has the evidence and a script 
 ## Before reading the series
 
 - **A salt marsh loses vegetation on some dates.** Add the water level at the image time, keep the low ones. [Recipe](recipes/tide.md)
-- **MODIS shows the damage before the hurricane.** Use the layer `composite_day_of_the_year`, not the file date. [Recipe](recipes/modis-date.md)
+- **MODIS shows the damage before the hurricane.** Use the layer `composite_day_of_the_year`, not the file date. Never mix versions 6 and 6.1 (`006` and `061`). [Recipe](recipes/modis-date.md)
 - **One value per month from random dates.** Median of clear images, fill one month at most, keep the count. [Recipe](recipes/monthly-series.md)
 
 ## Before claiming a change
