@@ -3,6 +3,7 @@ description: Ten short answers to common problems with Sentinel-2, Landsat and M
 url: https://beisekenovnail.github.io
 baseurl: /satellite-time-series-recipes
 author: Nail Beisekenov
+plugins: [jekyll-sitemap]
 defaults:
   - scope: {path: ""}
     values: {layout: default}

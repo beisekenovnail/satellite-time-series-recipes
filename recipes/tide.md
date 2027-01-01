@@ -5,7 +5,8 @@ The tide covers it. In this Georgia marsh the summer NDVI is 0.37 when the water
 ![Why does my salt marsh lose vegetation on some dates?](tide.png)
 
 ```python
-level = sat.tide("8670870", "2022-02-01", "2025-12-31", file="data/tide_fort_pulaski.csv.gz")
+level = sat.tide("8670870", "2022-02-01", "2025-12-31",
+                 file="data/tide_fort_pulaski.csv.gz")
 df["tide"] = sat.at(level, df.index)   # water level at the time of each image
 ```
 

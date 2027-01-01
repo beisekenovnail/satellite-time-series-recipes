@@ -9,7 +9,8 @@ df = df[~df.index.duplicated(keep="last") & ~df.SCL.isin([0, 1, 3, 8, 9, 10, 11]
 red, nir = df.B04 - 1000, df.B08 - 1000
 df["ndvi"] = (nir - red) / (nir + red)
 
-level = sat.tide("8670870", "2022-02-01", "2025-12-31", file="data/tide_fort_pulaski.csv.gz")
+level = sat.tide("8670870", "2022-02-01", "2025-12-31",
+                 file="data/tide_fort_pulaski.csv.gz")
 df["tide"] = sat.at(level, df.index)                  # water level at the time of each image
 
 summer = df[df.index.month.isin(range(6, 11))]
