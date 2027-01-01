@@ -1,0 +1,9 @@
+title: Satellite time series recipes
+description: Ten short answers to common problems with Sentinel-2, Landsat and MODIS time series, with tested Python code.
+url: https://beisekenovnail.github.io
+baseurl: /satellite-time-series-recipes
+author: Nail Beisekenov
+defaults:
+  - scope: {path: ""}
+    values: {layout: default}
+exclude: [tests, data, requirements.txt, CITATION.cff, LICENSE, README.md]

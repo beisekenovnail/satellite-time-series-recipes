@@ -1,0 +1,19 @@
+# Satellite time series recipes
+
+> Ten problems that spoil Sentinel-2, Landsat and MODIS time series, each with a short answer, tested Python code and common mistakes. By Nail Beisekenov, MIT license.
+
+- [All rules in one page](https://raw.githubusercontent.com/beisekenovnail/satellite-time-series-recipes/main/SKILL.md)
+- [Data loader, no account needed](https://raw.githubusercontent.com/beisekenovnail/satellite-time-series-recipes/main/sat.py)
+
+## Recipes
+
+- [Sentinel-2 values jump in January 2022](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/sentinel-2-jump-2022.html): Subtract 1000 if the processing baseline is 04.00 or later. Use the baseline, not the date.
+- [The same Sentinel-2 image comes twice](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/sentinel-2-duplicates.html): One row per acquisition time, latest processing date.
+- [Landsat NDVI is too low](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/landsat-scale-factor.html): Collection 2: `DN * 0.0000275 - 0.2` before any index.
+- [Landsat 7 and 8 do not agree](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/landsat-7-to-8.html): Measure the difference from image pairs at the site before joining the two.
+- [Which pixels to throw away](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/cloud-mask.html): Sentinel-2: keep `SCL` 4 and 5, and check 6 and 7 in wetlands. Landsat: `(qa_pixel & 0b11111) == 0`.
+- [A salt marsh loses vegetation on some dates](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/tide.html): Add the water level at the image time, keep the low ones.
+- [MODIS shows the damage before the hurricane](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/modis-date.html): Use the layer `composite_day_of_the_year`, not the file date.
+- [One value per month from random dates](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/monthly-series.html): Median of clear images, fill one month at most, keep the count.
+- [Is the trend real?](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/trend-test.html): Mann-Kendall on yearly values, not on monthly ones.
+- [Autocorrelation rises: a tipping point?](https://beisekenovnail.github.io/satellite-time-series-recipes/recipes/early-warning.html): Rule out a change of sensor noise. Variance must rise too.

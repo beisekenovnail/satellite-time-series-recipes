@@ -1,0 +1,27 @@
+{%- assign text = content | split: '<p>' -%}
+{%- assign about = text[1] | split: '</p>' | first | strip_html | strip_newlines | truncate: 200 -%}
+{%- assign home = false -%}{%- if page.url == '/' -%}{%- assign home = true -%}{%- endif -%}
+{%- if home -%}{%- assign image = 'tide.png' -%}{%- else -%}{%- assign image = page.name | replace: '.md', '.png' -%}{%- endif -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if home %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+<meta name="description" content="{% if home %}{{ site.description }}{% else %}{{ about | escape }}{% endif %}">
+<meta name="author" content="{{ site.author }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{% if home %}{{ site.title }}{% else %}{{ page.title | escape }}{% endif %}">
+<meta property="og:description" content="{% if home %}{{ site.description }}{% else %}{{ about | escape }}{% endif %}">
+<meta property="og:image" content="{{ '/recipes/' | append: image | absolute_url }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M1 12l4-5 3 3 6-8' fill='none' stroke='%23257de0' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<main>
+{% unless home %}<nav><a href="{{ '/' | relative_url }}">All recipes</a></nav>{% endunless %}
+{{ content }}
+<footer><a href="https://nailbeisekenov.com">Nail Beisekenov</a> · <a href="https://github.com/beisekenovnail/satellite-time-series-recipes">Code</a> · MIT license</footer>
+</main>
+</body>
+</html>

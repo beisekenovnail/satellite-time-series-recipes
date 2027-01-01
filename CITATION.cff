@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If these recipes help your work, please cite them as below."
+type: software
+title: "Satellite time series recipes"
+authors:
+  - family-names: Beisekenov
+    given-names: Nail
+    orcid: "https://orcid.org/0000-0003-4014-2903"
+    affiliation: Texas A&M University
+repository-code: "https://github.com/beisekenovnail/satellite-time-series-recipes"
+url: "https://beisekenovnail.github.io/satellite-time-series-recipes/"
+license: MIT
+keywords:
+  - remote sensing
+  - time series
+  - Sentinel-2
+  - Landsat
+  - MODIS
+  - NDVI
+  - coastal wetlands
+  - early warning signals
